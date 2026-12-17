@@ -1,0 +1,229 @@
+/* Rise Media site content and behaviour.
+   Content lives in the arrays below, each text as {ar, en}. Edit there to change services, work, prices or questions.
+   Static page text has its English in data-en attributes in index.html. */
+{
+const WA = '962782485015';
+let lang = 'ar';
+try { if (localStorage.getItem('rm-lang') === 'en') lang = 'en'; } catch (e) {}
+const T = x => (typeof x === 'string' ? x : x[lang]);
+
+/* Full management stages, A to Z. i = key in ICONS */
+const STAGES = [
+  {i:'search', t:{ar:'تحليل الصفحة', en:'Page analysis'}, d:{ar:'بنشوف وين صفحتك هسا، وشو اللي موقّفها عن جلب الزباين.', en:'Where your page stands today, and what is stopping it from bringing in customers.'}},
+  {i:'user', t:{ar:'تجهيز البروفايل', en:'Profile setup'}, d:{ar:'البايو، الهايلايتس، صورة البروفايل والإعدادات.', en:'Bio, highlights, profile picture and settings.'}},
+  {i:'palette', t:{ar:'الهوية والشكل', en:'Identity and look'}, d:{ar:'ألوان وخط وقوالب ثابتة، عشان صفحتك تنعرف من أول نظرة.', en:'Consistent colours, fonts and templates, so your page is recognised at a glance.'}},
+  {i:'calendar', t:{ar:'خطة المحتوى', en:'Content plan'}, d:{ar:'شو بننشر كل شهر، ومتى، حسب محلك وزباينك.', en:'What we post each month, and when, built around your shop and customers.'}},
+  {i:'image', t:{ar:'تصميم البوستات والريلز', en:'Posts and reels'}, d:{ar:'تصاميم بهوية محلك، وريلز بدون ما توقف شغلك للتصوير.', en:'Designs in your brand, and reels without stopping work for a shoot.'}},
+  {i:'send', t:{ar:'الكابشن والجدولة والنشر', en:'Captions and scheduling'}, d:{ar:'كابشن بيبيع، وكل إشي بينزل بوقته.', en:'Captions that sell, and everything goes out on time.'}},
+  {i:'chat', t:{ar:'الرد على الزباين', en:'Replying to customers'}, d:{ar:'التعليقات والرسائل، وما في سؤال بيضل بدون رد.', en:'Comments and messages, so no question goes unanswered.'}},
+  {i:'mega', t:{ar:'الإعلانات الممولة', en:'Paid ads'}, d:{ar:'حملات على انستغرام وفيسبوك، والميزانية من حسابك.', en:'Instagram and Facebook campaigns, with the budget from your own account.'}},
+  {i:'chart', t:{ar:'التقرير والمتابعة', en:'Report and follow-up'}, d:{ar:'تقرير شهري، وبنعدّل الخطة حسب النتائج.', en:'A monthly report, and we adjust the plan to the results.'}}
+];
+
+/* Who we work with */
+const AUDIENCE = [
+  {i:'cup', t:{ar:'كافيهات ومطاعم', en:'Cafés and restaurants'}, d:{ar:'بوستات وريلز لمشروباتك وأكلك ومكانك، بدون يوم تصوير، وإعلانات بتوصل لناس قريبين منك.', en:'Posts and reels of your drinks, food and space, with no photo shoot, and ads that reach people nearby.'}},
+  {i:'cross', t:{ar:'عيادات', en:'Clinics'}, d:{ar:'مساعد الحجز، ورد سريع على أسئلة الأسعار والمواعيد، وتذكير قبل الموعد.', en:'The booking assistant, quick answers on prices and appointments, and reminders before each visit.'}},
+  {i:'scissors', t:{ar:'صالونات', en:'Salons'}, d:{ar:'رابط حجز بالبايو، وصفحة بتعرض شغلك بشكل مرتب بيقنع الزبونة تحجز.', en:'A booking link in your bio, and a page that shows off your work and convinces clients to book.'}},
+  {i:'bag', t:{ar:'محلات وصيدليات وسوبرماركت', en:'Shops, pharmacies, supermarkets'}, d:{ar:'رد تلقائي على الأسعار والموقع والدوام، وعروضك بتوصل لأهل المنطقة.', en:'Auto replies on prices, location and hours, and your offers reach the neighbourhood.'}}
+];
+
+const ICONS = {
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  send:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+  mega:'<path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1Z"/><path d="M17 8a5 5 0 0 1 0 8"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
+  cup:'<path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v3M12 2v3"/>',
+  cross:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+  bag:'<path d="M5 7h14l-1 14H6Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>'
+};
+
+const SERVICES = [
+  {img:'s1-booking', ex:[{src:'ex-01'},{src:'ex-09a'},{src:'ex-09b'}], t:{ar:'أتمتة الحجوزات للعيادات والصالونات', en:'Booking automation for clinics and salons'}, d:{ar:'الزبون بيحجز لحاله، وإنت ما بتضيّع موعد.', en:'Customers book on their own, and you never miss an appointment.'}, pts:[{ar:'رد تلقائي على انستغرام وواتساب', en:'Auto replies on Instagram and WhatsApp'},{ar:'الزبون بيحجز من رابط بدون مكالمات', en:'Booking from a link, no phone calls'},{ar:'تذكير قبل الموعد', en:'Reminder before the appointment'}]},
+  {img:'s2-dm', ex:[{src:'ex-02'}], t:{ar:'رد تلقائي على رسائل انستغرام', en:'Instagram auto replies'}, d:{ar:'لأي محل: ولا رسالة بتضل بدون رد.', en:'For any shop: no message left unanswered.'}, pts:[{ar:'الأسعار والموقع والدوام بثواني', en:'Prices, location and hours in seconds'},{ar:'شغّال حتى وإنت مسكّر', en:'Works even when you are closed'},{ar:'بنجمعلك أرقام الزباين المهتمين', en:'We collect the numbers of interested customers'}]},
+  {img:'s3-ads', ex:[{src:'ex-05'},{src:'ex-06'}], t:{ar:'إدارة الإعلانات الممولة', en:'Paid ads management'}, d:{ar:'على انستغرام وفيسبوك، لناس بعمّان ممكن يصيروا زباينك.', en:'On Instagram and Facebook, aimed at people in Amman who could become your customers.'}, pts:[{ar:'الميزانية من حسابك إنت', en:'The budget stays in your own account'},{ar:'إدارة الحملة 25 دينار بالشهر، أو 20 مع أي خدمة شهرية', en:'Campaign management: 25 JOD a month, or 20 with any monthly service'},{ar:'تقرير كل أسبوع', en:'A report every week'}]},
+  {img:'s4-reels', ex:[{video:'reel-example'}], t:{ar:'ريلز ترويجية بالذكاء الاصطناعي', en:'AI promo reels'}, d:{ar:'فيديو قصير بيعرّف بمحلك، بدون ما توقف شغلك للتصوير.', en:'A short video that introduces your shop, without stopping work for a shoot.'}, pts:[{ar:'صوت عربي احترافي', en:'Professional Arabic voice-over'},{ar:'بدون يوم تصوير', en:'No filming day'},{ar:'جاهز للنشر على الريلز والستوري', en:'Ready for reels and stories'}]},
+  {img:'s5-identity', ex:[{src:'ex-identity'},{src:'w0-cover'},{src:'w5-cta'}], own:true, t:{ar:'هوية بصرية كاملة', en:'Full brand identity'}, d:{ar:'محلك بيصير إله شكل ثابت بيعرفه الزبون من أول نظرة.', en:'A consistent look customers recognise at first glance.'}, pts:[{ar:'شعار وألوان وخط', en:'Logo, colours and fonts'},{ar:'قوالب بوستات جاهزة', en:'Ready post templates'},{ar:'قوالب ستوري جاهزة', en:'Ready story templates'}]}
+];
+
+const WORK = [
+  {img:'w0-cover', t:{ar:'غلاف العيّنة', en:'Sample cover'}}, {img:'w1-drink', t:{ar:'بوست مشروب', en:'Drink post'}}, {img:'w2-place', t:{ar:'بوست مكان', en:'Place post'}},
+  {img:'w3-reel', t:{ar:'ريل بدون تصوير', en:'Reel with no shoot'}}, {img:'w4-caption', t:{ar:'كابشن بيبيع', en:'A caption that sells'}}, {img:'w5-cta', t:{ar:'دعوة للتواصل', en:'Call to action'}}
+];
+
+const REELS = [
+  {img:'r1', t:{ar:'30 هاشتاغ = 0 زباين', en:'30 hashtags = 0 customers'}}, {img:'r2', t:{ar:'شو ناقص بايو محلك؟', en:'What is your bio missing?'}},
+  {img:'r3', t:{ar:'زبون سأل وما حدا رد', en:'A customer asked, nobody replied'}}, {img:'r4', t:{ar:'بتنشر كل يوم وما حدا بشوف؟', en:'Posting daily, nobody sees it?'}}
+];
+
+const START = [
+  {n:{ar:'تجهيز الصفحة', en:'Page setup'}, p:30, d:{ar:'ترتيب البايو والهايلايتس وصورة البروفايل والإعدادات.', en:'Bio, highlights, profile picture and settings, sorted.'}},
+  {n:{ar:'10 تصاميم', en:'10 designs'}, p:40, d:{ar:'بوستات جاهزة للنشر بهوية محلك.', en:'Ready-to-post designs in your brand.'}},
+  {n:{ar:'لوجو وهوية', en:'Logo and identity'}, p:80, d:{ar:'لوجو وألوان وخطوط ثابتة لمحلك.', en:'A logo plus consistent colours and fonts.'}},
+  {n:{ar:'تقرير كامل', en:'Full report'}, p:25, d:{ar:'تحليل مفصّل لصفحتك وشو لازم يتغيّر.', en:'A detailed analysis of your page and what to change.'}}
+];
+
+const PLANS = [
+  {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'8 تصاميم بالشهر', en:'8 designs a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
+  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'12 تصميم + 2 ريلز', en:'12 designs + 2 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
+  {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
+];
+
+const FAQ = [
+  {q:{ar:'التحليل المجاني بالزبط شو هو؟', en:'What exactly is the free analysis?'}, a:{ar:'بتبعتلنا رابط صفحتك على الواتساب، وخلال 24 ساعة بنبعتلك شو اللي لازم يتغيّر فيها عشان تجيب زباين.', en:'Send us your page link on WhatsApp, and within 24 hours we tell you what needs to change for it to bring in customers.'}},
+  {q:{ar:'لازم أشترك شهري؟', en:'Do I need a monthly plan?'}, a:{ar:'لا. في خدمات لمرة وحدة زي تجهيز الصفحة أو 10 تصاميم أو اللوجو، والباقات الشهرية إلها إذا بدك الصفحة كلها علينا.', en:'No. There are one-time services like page setup, 10 designs or a logo. Monthly packages are for when you want us to run the whole page.'}},
+  {q:{ar:'ميزانية الإعلان من ضمن السعر؟', en:'Is the ad budget included?'}, a:{ar:'لا، ميزانية الإعلان الممول على صاحب المحل ومن حسابه. إحنا بنديرها بـ 25 دينار بالشهر للحملة، أو 20 إذا معها أي خدمة شهرية، وبنبعتلك تقرير.', en:'No. The ad budget is paid by the shop owner from their own account. We manage the campaign for 25 JOD a month, or 20 with any other monthly service, and send you a report.'}},
+  {q:{ar:'إمتى بنبلش، وبشوف الشغل قبل ما ينزل؟', en:'When do you start, and do I see the work first?'}, a:{ar:'بنبلش خلال يومين من الاتفاق، وكل بوست وريل بتشوفه وبتوافق عليه قبل النشر.', en:'We start within two days of agreeing, and you see and approve every post and reel before it goes live.'}},
+  {q:{ar:'كيف بدفع؟', en:'How do I pay?'}, a:{ar:'الدفع مقدماً عن طريق كليك أو زين كاش أو أورنج موني.', en:'In advance, by CliQ, Zain Cash or Orange Money.'}}
+];
+
+const MSG = {
+  hello:{ar:'مرحبا Rise Media', en:'Hi Rise Media'},
+  svc:{ar:'مرحبا، بدي أسأل عن خدمة ', en:'Hi, I have a question about '},
+  plan:{ar:'مرحبا، بدي أسأل عن باقة ', en:"Hi, I'd like to ask about the package: "}
+};
+const UI = {
+  ask:{ar:'اسأل عن هاي الخدمة', en:'Ask about this service'},
+  want:{ar:'بدي هاي الباقة', en:'I want this package'},
+  popular:{ar:'الأكثر طلباً', en:'Most popular'},
+  jod:{ar:'دينار', en:'JOD'}, month:{ar:'دينار/شهر', en:'JOD/month'},
+  reel:{ar:'غلاف ريل: ', en:'Reel cover: '},
+  ex:{ar:'شوف مثال', en:'See an example'},
+  exTag:{ar:'مثال توضيحي', en:'Illustrative example'},
+  exNote:{ar:'هاد مثال توضيحي من Rise Media. المحلات والأسماء والأرقام فيه مش حقيقية، ومش شغل لزبون.', en:'This is an illustrative example by Rise Media. The shops, names and numbers in it are not real, and it is not client work.'},
+  exOwn:{ar:'مثال من هوية Rise Media نفسها، مش شغل لزبون.', en:'An example from Rise Media\'s own identity, not client work.'},
+  fLink:{ar:'اكتب رابط صفحتك أو اسمها على انستغرام', en:'Enter your page link or Instagram handle'},
+  fPhone:{ar:'اكتب رقم واتساب صحيح، مثل 0791234567', en:'Enter a valid WhatsApp number, e.g. 0791234567'},
+  fOpen:{ar:'جهّزنا الرسالة على واتساب، بس اضغط إرسال هناك.', en:'Your message is ready in WhatsApp, just press send there.'},
+  fReq:{ar:'مرحبا، بدي تحليل مجاني لصفحتي.\nرابط الصفحة: ', en:"Hi, I'd like a free page analysis.\nPage link: "},
+  fNum:{ar:'\nرقم الواتساب: ', en:'\nWhatsApp number: '},
+  title:{ar:'Rise Media | إدارة صفحات سوشال ميديا في عمّان', en:'Rise Media | Social media management in Amman'}
+};
+
+const wa = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg || T(MSG.hello));
+const $ = id => document.getElementById(id);
+const svg = k => `<svg aria-hidden="true" viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+
+function render() {
+  $('stages').innerHTML = STAGES.map((st, i) => `
+    <li class="stage-item reveal on"><span class="ico">${svg(st.i)}</span><span class="step-n">${String(i + 1).padStart(2, '0')}</span>
+    <h3>${T(st.t)}</h3><p>${T(st.d)}</p></li>`).join('');
+
+  $('aud').innerHTML = AUDIENCE.map(a => `
+    <article class="aud-card reveal on"><span class="ico">${svg(a.i)}</span><h3>${T(a.t)}</h3><p>${T(a.d)}</p></article>`).join('');
+
+  $('svc').innerHTML = SERVICES.map((s, i) => `
+    <article class="tile reveal on${i < 2 ? ' big' : ''}">
+      <div class="pic"><img src="assets/img/${s.img}.webp" alt="${T(s.t)}" width="560" height="700" loading="lazy"></div>
+      <div class="txt"><span class="num">${i + 1}</span><h3>${T(s.t)}</h3><p>${T(s.d)}</p>
+        <ul>${s.pts.map(x => `<li>${T(x)}</li>`).join('')}</ul>
+        <div class="tile-acts"><button type="button" class="ex-btn" data-ex="${i}">${svg('eye')}${T(UI.ex)}</button>
+        <a class="link" target="_blank" rel="noopener" href="${wa(T(MSG.svc) + T(s.t))}">${T(UI.ask)}</a></div></div>
+    </article>`).join('');
+
+  $('grid').innerHTML = WORK.map(w => `<img src="assets/img/${w.img}.webp" alt="${T(w.t)}" width="480" height="600" loading="lazy">`).join('');
+  $('rail').innerHTML = REELS.map(r => `<figure><img src="assets/img/${r.img}.webp" alt="${T(UI.reel) + T(r.t)}" width="480" height="853" loading="lazy"><figcaption>${T(r.t)}</figcaption></figure>`).join('');
+
+  $('start').innerHTML = START.map(s => `
+    <div class="price reveal on"><div class="n">${T(s.n)}</div><div class="p">${s.p} <small>${T(UI.jod)}</small></div><p>${T(s.d)}</p></div>`).join('');
+
+  $('plans').innerHTML = PLANS.map(p => `
+    <div class="price reveal on${p.hot ? ' hot' : ''}">${p.hot ? `<span class="badge">${T(UI.popular)}</span>` : ''}
+      <div class="n ltr">${p.n}</div><div class="p">${p.p} <small>${T(UI.month)}</small></div>
+      <ul>${p.items.map(x => `<li>${T(x)}</li>`).join('')}</ul>
+      <a class="btn ${p.hot ? 'wa' : 'ghost'}" target="_blank" rel="noopener" href="${wa(T(MSG.plan) + p.n)}">${T(UI.want)}</a>
+    </div>`).join('');
+
+  $('faqs').innerHTML = FAQ.map(f => `<details><summary>${T(f.q)}</summary><p>${T(f.a)}</p></details>`).join('');
+}
+
+/* Language: swap static text (data-en / saved Arabic), direction, title, WhatsApp messages */
+function setLang(l) {
+  lang = l;
+  const root = document.documentElement;
+  root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (el.dataset.ar === undefined) el.dataset.ar = el.innerHTML;
+    el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.ar;
+  });
+  document.title = T(UI.title);
+  const b = $('lang'); b.textContent = l === 'en' ? 'عربي' : 'EN'; b.setAttribute('aria-label', l === 'en' ? 'التبديل للعربي' : 'Switch to English');
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = wa(l === 'en' ? (a.dataset.msgEn || '') : (a.dataset.msg || ''));
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+  render();
+  try { localStorage.setItem('rm-lang', l); } catch (e) {}
+}
+$('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
+
+/* Reels rail arrows: "next" follows reading direction */
+const rail = $('rail');
+const step = n => { const f = rail.querySelector('figure'); const w = f ? f.offsetWidth + 16 : 240; rail.scrollBy({left: n * w * (lang === 'en' ? 1 : -1), behavior: 'smooth'}); };
+$('next').addEventListener('click', () => step(1));
+$('prev').addEventListener('click', () => step(-1));
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') rail.scrollBy({left: -240, behavior: 'smooth'}); if (e.key === 'ArrowRight') rail.scrollBy({left: 240, behavior: 'smooth'}); });
+
+/* "See an example" viewer: every sample is labelled as an illustrative example */
+const box = $('exbox');
+function openEx(i) {
+  const sv = SERVICES[i];
+  $('ex-title').textContent = T(sv.t);
+  $('ex-tag').textContent = T(UI.exTag);
+  $('ex-note').textContent = sv.own ? T(UI.exOwn) : T(UI.exNote);
+  $('ex-body').innerHTML = sv.ex.map(x => x.video
+    ? `<video src="assets/video/${x.video}.mp4" controls playsinline preload="metadata"></video>`
+    : `<img src="assets/img/${x.src}.webp" alt="${T(UI.exTag)}: ${T(sv.t)}" loading="lazy">`).join('');
+  if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+  document.body.classList.add('noscroll');
+}
+function closeEx() {
+  box.querySelectorAll('video').forEach(v => v.pause());
+  if (box.close) box.close(); else box.removeAttribute('open');
+  document.body.classList.remove('noscroll');
+}
+$('svc').addEventListener('click', e => { const b = e.target.closest('[data-ex]'); if (b) openEx(+b.dataset.ex); });
+$('ex-close').addEventListener('click', closeEx);
+box.addEventListener('click', e => { if (e.target === box) closeEx(); });
+box.addEventListener('close', () => { box.querySelectorAll('video').forEach(v => v.pause()); document.body.classList.remove('noscroll'); });
+
+/* Free analysis form: two fields.
+   Now: opens WhatsApp with both values filled in (works anywhere).
+   Later on a real domain: put a Google Apps Script web-app URL in SHEET_URL
+   and each request is also saved as a row in a Google Sheet (see README). */
+const SHEET_URL = '';
+const form = $('free-form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const link = form.page.value.trim();
+  const phone = form.phone.value.replace(/[^\d+]/g, '');
+  const err = $('f-err'), ok = $('f-ok');
+  err.textContent = ''; ok.hidden = true;
+  if (link.length < 3) { err.textContent = T(UI.fLink); form.page.focus(); return; }
+  if (!/^(\+?962|00962|0)?7[789]\d{7}$/.test(phone) && !/^\+?\d{9,15}$/.test(phone)) { err.textContent = T(UI.fPhone); form.phone.focus(); return; }
+  if (SHEET_URL) {
+    const fd = new FormData(); fd.append('page', link); fd.append('phone', phone); fd.append('lang', lang); fd.append('time', new Date().toISOString());
+    fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', body: fd}).catch(() => {});
+  }
+  const url = wa(T(UI.fReq) + link + T(UI.fNum) + phone);
+  const a = $('f-wa'); a.href = url;
+  ok.hidden = false; $('f-ok-t').textContent = T(UI.fOpen);
+  try { window.open(url, '_blank', 'noopener'); } catch (x) {}
+});
+
+setLang(lang);
+
+/* Reveal sections as they scroll in (rendered cards are already visible) */
+const items = document.querySelectorAll('.reveal:not(.on)');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12});
+  items.forEach(el => io.observe(el));
+} else items.forEach(el => el.classList.add('on'));
+}
