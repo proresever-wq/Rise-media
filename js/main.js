@@ -195,10 +195,10 @@ box.addEventListener('click', e => { if (e.target === box) closeEx(); });
 box.addEventListener('close', () => { box.querySelectorAll('video').forEach(v => v.pause()); document.body.classList.remove('noscroll'); });
 
 /* Free analysis form: two fields.
-   Now: opens WhatsApp with both values filled in (works anywhere).
-   Later on a real domain: put a Google Apps Script web-app URL in SHEET_URL
-   and each request is also saved as a row in a Google Sheet (see README). */
-const SHEET_URL = '';
+   Each request is saved as a row in the Google Sheet
+   "Rise Media - طلبات التحليل المجاني" through a Zapier catch hook (see README),
+   then WhatsApp opens with both values filled in. */
+const SHEET_URL = 'https://hooks.zapier.com/hooks/catch/29695507/Cw8e7tDE4LyS8RzAR/';
 const form = $('free-form');
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -210,7 +210,7 @@ form.addEventListener('submit', e => {
   if (!/^(\+?962|00962|0)?7[789]\d{7}$/.test(phone) && !/^\+?\d{9,15}$/.test(phone)) { err.textContent = T(UI.fPhone); form.phone.focus(); return; }
   if (SHEET_URL) {
     const fd = new FormData(); fd.append('page', link); fd.append('phone', phone); fd.append('lang', lang); fd.append('time', new Date().toISOString());
-    fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', body: fd}).catch(() => {});
+    fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', keepalive: true, body: fd}).catch(() => {});
   }
   const url = wa(T(UI.fReq) + link + T(UI.fNum) + phone);
   const a = $('f-wa'); a.href = url;
