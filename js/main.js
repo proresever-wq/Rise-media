@@ -226,4 +226,52 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .12});
   items.forEach(el => io.observe(el));
 } else items.forEach(el => el.classList.add('on'));
+
+/* Latest reels. Zapier adds a row (permalink, ...) to the Google Sheet
+   "Rise Media - ريلز الموقع" each time a reel is posted on @risemedia.jo.
+   The sheet is readable by link, so the page reads it here; newest row = newest reel.
+   LR_FALLBACK is used only if the sheet can't be read. */
+const LR_SHEET = '1xxNwwGYzr_p0Mx3l4JwtUc-WJ_S2vubHPVFcEKjFi68';
+const LR_MAX = 8;
+const LR_FALLBACK = ['DhGCQeSwtXa', 'DhA4zu0yvRI', 'Dg7vBQmIpO3', 'DgvFdiUTR6s', 'Dgp7kS8tIjF'];
+const LR_TXT = {play:{ar:'اضغط وشغّل الريل', en:'Tap to play the reel'}, open:{ar:'افتح الريل على انستغرام', en:'Open the reel on Instagram'}};
+const lrRail = $('lr-rail');
+const lrCode = u => { const m = String(u || '').match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([\w-]{5,40})/); return m ? m[1] : null; };
+const lrTxt = (k, tag, extra) => `<${tag} data-ar="${LR_TXT[k].ar}" data-en="${LR_TXT[k].en}"${extra || ''}>${T(LR_TXT[k])}</${tag}>`;
+async function lrList() {
+  try {
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${LR_SHEET}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent('select A')}`, {cache: 'no-store'});
+    const t = await r.text();
+    const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+    const codes = (j.table.rows || []).map(row => lrCode(row.c && row.c[0] && row.c[0].v)).filter(Boolean);
+    if (codes.length) return [...new Set(codes.reverse())];
+  } catch (e) {}
+  return LR_FALLBACK;
+}
+function lrEmbed() {
+  if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+  if (document.getElementById('ig-embed-js')) return;
+  const sc = document.createElement('script');
+  sc.id = 'ig-embed-js'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+  document.body.appendChild(sc);
+}
+async function lrRender() {
+  const codes = (await lrList()).slice(0, LR_MAX);
+  lrRail.innerHTML = codes.map(c => {
+    const url = `https://www.instagram.com/reel/${c}/`;
+    return `<div class="lr-card">
+      <blockquote class="instagram-media" data-instgrm-permalink="${url}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+        <a class="lr-ph" href="${url}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${lrTxt('play', 'span')}</a>
+      </blockquote>
+      <a class="lr-open" href="${url}" target="_blank" rel="noopener">${lrTxt('open', 'span')}</a>
+    </div>`;
+  }).join('');
+  lrEmbed();
+}
+if (lrRail) {
+  if ('IntersectionObserver' in window) {
+    const lio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { lio.disconnect(); lrRender(); } }, {rootMargin: '600px 0px'});
+    lio.observe(lrRail);
+  } else lrRender();
+}
 }

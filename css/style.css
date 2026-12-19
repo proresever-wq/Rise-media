@@ -360,3 +360,16 @@ body.noscroll{overflow:hidden}
 @media (max-width:600px){.fform .btn{justify-self:stretch;justify-content:center}.ex-head{padding:12px 14px}.ex-body{padding:12px 14px 18px}.ex-note{margin:12px 14px 0}}
 @media (prefers-reduced-motion:reduce){.exbox[open]{animation:none}.ex-btn{transition:none}}
 .book-price .early{display:block;margin-top:6px;font-style:normal;font-weight:700;font-size:.82rem;color:var(--orange-d)}
+
+/* ===== Latest reels (Instagram embeds) ===== */
+.live-reels{background:var(--white)}
+.lr-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-color:var(--orange) transparent}
+.lr-card{flex:0 0 min(86vw,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
+.lr-card .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:18px!important;box-shadow:var(--soft)!important}
+.lr-card iframe{border-radius:18px!important}
+.lr-ph{display:grid;place-items:center;gap:10px;aspect-ratio:9/14;background:linear-gradient(160deg,var(--navy-3),var(--navy));color:var(--white);border-radius:18px;text-decoration:none;font-weight:700;text-align:center;padding:20px}
+.lr-ph svg{width:56px;height:56px;fill:var(--orange)}
+.lr-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;background:var(--orange);color:var(--white);font-weight:700;text-decoration:none;font-size:16px}
+.lr-open:hover{background:var(--orange-d)}
+.lr-all{margin-top:22px}
+.lr-all svg{fill:none}
