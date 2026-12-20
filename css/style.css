@@ -16,7 +16,8 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;font-weight:500;text-rendering:optimizeLegibility}
+[id]{scroll-margin-top:88px}
+body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;font-weight:500;text-rendering:optimizeLegibility}
 body.noscroll{overflow:hidden}
 img,video{max-width:100%;display:block}
 a{color:inherit}
@@ -231,7 +232,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .price.hot .p small,.price.hot>p{color:rgba(244,241,234,.7)}
 .price.hot li{border-top-color:var(--line-dark)}
 .price.hot .btn.ghost{border-color:var(--paper);color:var(--paper)}
-.badge{position:absolute;top:clamp(24px,3vw,36px);inset-inline-end:clamp(24px,3vw,36px);font-size:13px;font-weight:700;color:var(--accent)}
+.badge{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--accent)}
+[dir=rtl] .price .n{text-align:right}
 
 /* ---------- How we work ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-strong)}
