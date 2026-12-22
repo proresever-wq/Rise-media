@@ -65,13 +65,15 @@ const START = [
   {n:{ar:'محلك على Google Maps', en:'Your shop on Google Maps'}, p:35, d:{ar:'تجهيز صفحة المحل على الخرائط بالصور والدوام ورقم التواصل.', en:'Your Maps listing set up with photos, hours and contact number.'}},
   {n:{ar:'منيو QR', en:'QR menu'}, p:40, m:{ar:'+ 5 دنانير بالشهر للتعديلات', en:'+ 5 JOD a month for edits'}, d:{ar:'منيو أونلاين بهوية محلك، والزبون بيفتحه من كود على الطاولة.', en:'An online menu in your brand, opened from a code on the table.'}},
   {n:{ar:'منيو QR + Google Maps', en:'QR menu + Google Maps'}, p:55, m:{ar:'+ 15 دينار بالشهر', en:'+ 15 JOD a month'}, d:{ar:'المنيو وصفحة الخرائط مع بعض، ومتابعة شهرية للتقييمات والتعديلات.', en:'The menu and the Maps listing together, with monthly upkeep of reviews and edits.'}},
+  {n:{ar:'ردود الصفحة الخفيفة', en:'Light page replies'}, p:40, mo:true, d:{ar:'حدا من فريقنا بيرد على رسائل الخاص بأوقات الدوام.', en:'Someone from our team answers your DMs during working hours.'}},
+  {n:{ar:'ردود وطلبات كاملة', en:'Full replies and orders'}, p:90, mo:true, d:{ar:'بنرد على الرسائل، وبنستلم الطلبات وبنتابعها مع الزبون.', en:'We answer messages, take orders and follow them up with the customer.'}},
   {n:{ar:'بطاقة ختم رقمية للكافيهات', en:'Digital stamp card for cafés'}, p:0, d:{ar:'بطاقة ولاء على موبايل الزبون: كل فنجان ختم، والمكافأة بتوصله لحاله.', en:'A loyalty card on the customer\'s phone: a stamp per cup, and the reward arrives on its own.'}}
 ];
 
 const PLANS = [
   {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'8 تصاميم + ريل واحد بالشهر', en:'8 designs + 1 reel a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
-  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'12 تصميم + 3 ريلز', en:'12 designs + 3 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
-  {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
+  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'12 تصميم + 3 ريلز', en:'12 designs + 3 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات + رد تلقائي بالخاص', en:'Comment replies + automatic DM replies'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
+  {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات + رد تلقائي بالخاص', en:'Comment replies + automatic DM replies'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
 ];
 
 const FAQ = [
@@ -130,7 +132,7 @@ function render() {
 
 
   $('start').innerHTML = START.map(s => `
-    <div class="price reveal on"><div class="n">${T(s.n)}</div>${s.p ? `<div class="p">${s.p} <small>${T(UI.jod)}</small></div>` : `<div class="p ask">${T(s.ask ? UI.askPrice : UI.perShop)}</div>`}${s.m ? `<p class="m">${T(s.m)}</p>` : ''}<p>${T(s.d)}</p></div>`).join('');
+    <div class="price reveal on"><div class="n">${T(s.n)}</div>${s.p ? `<div class="p">${s.p} <small>${T(s.mo ? UI.month : UI.jod)}</small></div>` : `<div class="p ask">${T(s.ask ? UI.askPrice : UI.perShop)}</div>`}${s.m ? `<p class="m">${T(s.m)}</p>` : ''}<p>${T(s.d)}</p></div>`).join('');
 
   $('plans').innerHTML = PLANS.map(p => `
     <div class="price reveal on${p.hot ? ' hot' : ''}">${p.hot ? `<span class="badge">${T(UI.popular)}</span>` : ''}
