@@ -69,8 +69,8 @@ const START = [
 ];
 
 const PLANS = [
-  {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'8 تصاميم بالشهر', en:'8 designs a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
-  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'12 تصميم + 2 ريلز', en:'12 designs + 2 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
+  {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'8 تصاميم + ريل واحد بالشهر', en:'8 designs + 1 reel a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
+  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'12 تصميم + 3 ريلز', en:'12 designs + 3 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
   {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
 ];
 
