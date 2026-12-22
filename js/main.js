@@ -48,17 +48,19 @@ const ICONS = {
 const SERVICES = [
   {img:'s1-booking', ex:[{src:'ex-01'},{src:'ex-09a'},{src:'ex-09b'}], t:{ar:'أتمتة الحجوزات للعيادات والصالونات', en:'Booking automation for clinics and salons'}, d:{ar:'الزبون بيحجز لحاله، وإنت ما بتضيّع موعد.', en:'Customers book on their own, and you never miss an appointment.'}, pts:[{ar:'رد تلقائي على انستغرام وواتساب', en:'Auto replies on Instagram and WhatsApp'},{ar:'الزبون بيحجز من رابط بدون مكالمات', en:'Booking from a link, no phone calls'},{ar:'تذكير قبل الموعد', en:'Reminder before the appointment'}]},
   {img:'s2-dm', ex:[{src:'ex-02'}], t:{ar:'رد تلقائي على رسائل انستغرام', en:'Instagram auto replies'}, d:{ar:'لأي محل: ولا رسالة بتضل بدون رد.', en:'For any shop: no message left unanswered.'}, pts:[{ar:'الأسعار والموقع والدوام بثواني', en:'Prices, location and hours in seconds'},{ar:'شغّال حتى وإنت مسكّر', en:'Works even when you are closed'},{ar:'بنجمعلك أرقام الزباين المهتمين', en:'We collect the numbers of interested customers'}]},
-  {img:'s3-ads', ex:[{src:'ex-05'},{src:'ex-06'}], t:{ar:'إدارة الإعلانات الممولة', en:'Paid ads management'}, d:{ar:'على انستغرام وفيسبوك، لناس بعمّان ممكن يصيروا زباينك.', en:'On Instagram and Facebook, aimed at people in Amman who could become your customers.'}, pts:[{ar:'الميزانية من حسابك إنت', en:'The budget stays in your own account'},{ar:'إدارة الحملة 25 دينار بالشهر، أو 20 مع أي خدمة شهرية', en:'Campaign management: 25 JOD a month, or 20 with any monthly service'},{ar:'تقرير كل أسبوع', en:'A report every week'}]},
+  {img:'s3-ads', ex:[{src:'ex-05'},{src:'ex-06'}], t:{ar:'إدارة الإعلانات الممولة', en:'Paid ads management'}, d:{ar:'على انستغرام وفيسبوك، لناس بمنطقتك ممكن يصيروا زباينك.', en:'On Instagram and Facebook, aimed at people in your area who could become your customers.'}, pts:[{ar:'الميزانية من حسابك إنت', en:'The budget stays in your own account'},{ar:'إدارة الحملة 25 دينار بالشهر، أو 20 مع أي خدمة شهرية', en:'Campaign management: 25 JOD a month, or 20 with any monthly service'},{ar:'تقرير كل أسبوع', en:'A report every week'}]},
   {img:'s4-reels', ex:[{video:'reel-example'}], t:{ar:'ريلز ترويجية بالذكاء الاصطناعي', en:'AI promo reels'}, d:{ar:'فيديو قصير بيعرّف بمحلك، بدون ما توقف شغلك للتصوير.', en:'A short video that introduces your shop, without stopping work for a shoot.'}, pts:[{ar:'صوت عربي احترافي', en:'Professional Arabic voice-over'},{ar:'بدون يوم تصوير', en:'No filming day'},{ar:'جاهز للنشر على الريلز والستوري', en:'Ready for reels and stories'}]},
-  {img:'s5-identity', ex:[{src:'ex-identity'}], own:true, t:{ar:'هوية بصرية كاملة', en:'Full brand identity'}, d:{ar:'محلك بيصير إله شكل ثابت بيعرفه الزبون من أول نظرة.', en:'A consistent look customers recognise at first glance.'}, pts:[{ar:'شعار وألوان وخط', en:'Logo, colours and fonts'},{ar:'قوالب بوستات جاهزة', en:'Ready post templates'},{ar:'قوالب ستوري جاهزة', en:'Ready story templates'}]}
+  {img:'s5-identity', ex:[{src:'ex-identity'}], own:true, t:{ar:'ترتيب الهوية البصرية', en:'Brand identity cleanup'}, d:{ar:'محلك بيصير إله شكل ثابت بيعرفه الزبون من أول نظرة.', en:'A consistent look customers recognise at first glance.'}, pts:[{ar:'ترتيب شعارك الحالي، مش شعار من الصفر', en:'Your current logo refined, not a new one from scratch'},{ar:'ألوان وخطوط ثابتة', en:'Consistent colours and fonts'},{ar:'قوالب بوستات جاهزة', en:'Ready post templates'},{ar:'قوالب ستوري جاهزة', en:'Ready story templates'}]}
 ];
 
 const START = [
+  {n:{ar:'باقة الافتتاح', en:'Opening pack'}, p:75, m:{ar:'بدل 90 دينار', en:'Instead of 90 JOD'}, d:{ar:'صفحة انستغرام جاهزة، وواتساب بزنس، ومحلك على Google Maps. خلال 7 أيام.', en:'A ready Instagram page, WhatsApp Business, and your shop on Google Maps. Within 7 days.'}},
+  {n:{ar:'حزمة تصاميم السوشال', en:'Social design pack'}, p:40, d:{ar:'10 تصاميم بستايل واحد على هوية محلك، مع كابشن لكل تصميم.', en:'10 designs in one style on your brand, with a caption for each.'}},
+  {n:{ar:'باقة الريلز', en:'Reels pack'}, p:0, ask:true, d:{ar:'ريلز بصوت عربي وكتابة على الشاشة، بدون يوم تصوير.', en:'Reels with an Arabic voice-over and on-screen text, with no filming day.'}},
+  {n:{ar:'تصاميم الإعلانات', en:'Ad designs'}, p:0, ask:true, d:{ar:'3 نسخ لنفس الإعلان عشان تعرف أي وحدة بتجيب رسائل أكثر.', en:'3 versions of the same ad, so you see which one brings more messages.'}},
+  {n:{ar:'ترتيب الهوية', en:'Identity cleanup'}, p:80, d:{ar:'نرتب شعارك الحالي ونعطيك ألوان وخطوط وقوالب ثابتة.', en:'We refine your current logo and give you consistent colours, fonts and templates.'}},
   {n:{ar:'تجهيز الصفحة', en:'Page setup'}, p:30, d:{ar:'ترتيب البايو والهايلايتس وصورة البروفايل والإعدادات.', en:'Bio, highlights, profile picture and settings, sorted.'}},
-  {n:{ar:'10 تصاميم', en:'10 designs'}, p:40, d:{ar:'بوستات جاهزة للنشر بهوية محلك.', en:'Ready-to-post designs in your brand.'}},
-  {n:{ar:'لوجو وهوية', en:'Logo and identity'}, p:80, d:{ar:'لوجو وألوان وخطوط ثابتة لمحلك.', en:'A logo plus consistent colours and fonts.'}},
   {n:{ar:'تقرير كامل', en:'Full report'}, p:25, d:{ar:'تحليل مفصّل لصفحتك وشو لازم يتغيّر.', en:'A detailed analysis of your page and what to change.'}},
-  {n:{ar:'باقة الافتتاح', en:'Opening pack'}, p:75, m:{ar:'بدل 90 دينار', en:'Instead of 90 JOD'}, d:{ar:'تجهيز صفحة انستغرام + واتساب بزنس + Google Maps، خلال 7 أيام.', en:'Instagram page setup + WhatsApp Business + Google Maps, within 7 days.'}},
   {n:{ar:'تجهيز واتساب بزنس', en:'WhatsApp Business setup'}, p:25, d:{ar:'كتالوج، ردود جاهزة، ساعات الدوام والموقع.', en:'Catalogue, quick replies, opening hours and location.'}},
   {n:{ar:'محلك على Google Maps', en:'Your shop on Google Maps'}, p:35, d:{ar:'تجهيز صفحة المحل على الخرائط بالصور والدوام ورقم التواصل.', en:'Your Maps listing set up with photos, hours and contact number.'}},
   {n:{ar:'منيو QR', en:'QR menu'}, p:40, m:{ar:'+ 5 دنانير بالشهر للتعديلات', en:'+ 5 JOD a month for edits'}, d:{ar:'منيو أونلاين بهوية محلك، والزبون بيفتحه من كود على الطاولة.', en:'An online menu in your brand, opened from a code on the table.'}},
@@ -67,14 +69,14 @@ const START = [
 ];
 
 const PLANS = [
-  {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'8 تصاميم بالشهر', en:'8 designs a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
-  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'12 تصميم + 2 ريلز', en:'12 designs + 2 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
-  {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
+  {n:'Basic', p:50, items:[{ar:'فيسبوك أو انستغرام', en:'Facebook or Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'8 تصاميم بالشهر', en:'8 designs a month'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'تقرير شهري مختصر', en:'Short monthly report'}]},
+  {n:'Business', p:90, hot:true, items:[{ar:'فيسبوك + انستغرام', en:'Facebook + Instagram'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'12 تصميم + 2 ريلز', en:'12 designs + 2 reels'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة حملة إعلانية وحدة', en:'One ad campaign managed'},{ar:'تقرير شهري مفصّل', en:'Detailed monthly report'}]},
+  {n:'Premium', p:150, items:[{ar:'فيس + انستا + واتساب بزنس', en:'Facebook + Instagram + WhatsApp Business'},{ar:'خطة شهرية بتوافق عليها', en:'A monthly plan you approve'},{ar:'20 تصميم + 6 ريلز + ستوري يومي', en:'20 designs + 6 reels + daily stories'},{ar:'كتابة الكابشن والجدولة', en:'Captions and scheduling'},{ar:'الرد على التعليقات والرسائل', en:'Replies to comments and messages'},{ar:'إدارة لحد 3 حملات', en:'Up to 3 ad campaigns managed'},{ar:'تقرير مفصّل + اجتماع', en:'Detailed report + a meeting'}]}
 ];
 
 const FAQ = [
   {q:{ar:'التحليل المجاني بالزبط شو هو؟', en:'What exactly is the free analysis?'}, a:{ar:'بتبعتلنا رابط صفحتك على الواتساب، وخلال 24 ساعة بنبعتلك شو اللي لازم يتغيّر فيها عشان تجيب زباين.', en:'Send us your page link on WhatsApp, and within 24 hours we tell you what needs to change for it to bring in customers.'}},
-  {q:{ar:'لازم أشترك شهري؟', en:'Do I need a monthly plan?'}, a:{ar:'لا. في خدمات لمرة وحدة زي تجهيز الصفحة أو 10 تصاميم أو اللوجو، والباقات الشهرية إلها إذا بدك الصفحة كلها علينا.', en:'No. There are one-time services like page setup, 10 designs or a logo. Monthly packages are for when you want us to run the whole page.'}},
+  {q:{ar:'لازم أشترك شهري؟', en:'Do I need a monthly plan?'}, a:{ar:'لا. في خدمات لمرة وحدة زي باقة الافتتاح أو حزمة التصاميم أو ترتيب الهوية، والباقات الشهرية إلها إذا بدك الصفحة كلها علينا.', en:'No. There are one-time services like the opening pack, the design pack or an identity cleanup. Monthly packages are for when you want us to run the whole page.'}},
   {q:{ar:'ميزانية الإعلان من ضمن السعر؟', en:'Is the ad budget included?'}, a:{ar:'لا، ميزانية الإعلان الممول على صاحب المحل ومن حسابه. إحنا بنديرها بـ 25 دينار بالشهر للحملة، أو 20 إذا معها أي خدمة شهرية، وبنبعتلك تقرير.', en:'No. The ad budget is paid by the shop owner from their own account. We manage the campaign for 25 JOD a month, or 20 with any other monthly service, and send you a report.'}},
   {q:{ar:'إمتى بنبلش، وبشوف الشغل قبل ما ينزل؟', en:'When do you start, and do I see the work first?'}, a:{ar:'بنبلش خلال يومين من الاتفاق، وكل بوست وريل بتشوفه وبتوافق عليه قبل النشر.', en:'We start within two days of agreeing, and you see and approve every post and reel before it goes live.'}},
   {q:{ar:'كيف بدفع؟', en:'How do I pay?'}, a:{ar:'الدفع مقدماً عن طريق كليك أو زين كاش أو أورنج موني.', en:'In advance, by CliQ, Zain Cash or Orange Money.'}}
@@ -101,7 +103,8 @@ const UI = {
   fReq:{ar:'مرحبا، بدي تحليل مجاني لصفحتي.\nرابط الصفحة: ', en:"Hi, I'd like a free page analysis.\nPage link: "},
   fNum:{ar:'\nرقم الواتساب: ', en:'\nWhatsApp number: '},
   perShop:{ar:'السعر حسب المحل', en:'Priced per shop'},
-  title:{ar:'Rise Media | إدارة صفحات سوشال ميديا في عمّان', en:'Rise Media | Social media management in Amman'}
+  askPrice:{ar:'اسأل عن السعر', en:'Ask for the price'},
+  title:{ar:'Rise Media | تسويق ومحتوى سوشال ميديا للمشاريع', en:'Rise Media | Social media marketing and content'}
 };
 
 const wa = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg || T(MSG.hello));
@@ -127,7 +130,7 @@ function render() {
 
 
   $('start').innerHTML = START.map(s => `
-    <div class="price reveal on"><div class="n">${T(s.n)}</div>${s.p ? `<div class="p">${s.p} <small>${T(UI.jod)}</small></div>` : `<div class="p ask">${T(UI.perShop)}</div>`}${s.m ? `<p class="m">${T(s.m)}</p>` : ''}<p>${T(s.d)}</p></div>`).join('');
+    <div class="price reveal on"><div class="n">${T(s.n)}</div>${s.p ? `<div class="p">${s.p} <small>${T(UI.jod)}</small></div>` : `<div class="p ask">${T(s.ask ? UI.askPrice : UI.perShop)}</div>`}${s.m ? `<p class="m">${T(s.m)}</p>` : ''}<p>${T(s.d)}</p></div>`).join('');
 
   $('plans').innerHTML = PLANS.map(p => `
     <div class="price reveal on${p.hot ? ' hot' : ''}">${p.hot ? `<span class="badge">${T(UI.popular)}</span>` : ''}
