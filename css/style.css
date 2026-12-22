@@ -206,8 +206,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .live-reels{background:var(--paper)}
 .lr-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
 .lr-card{flex:0 0 min(86vw,340px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
-.lr-card .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:100%!important;border-radius:var(--r)!important;box-shadow:none!important;border:1px solid var(--line)!important}
-.lr-card iframe{border-radius:var(--r)!important}
+.lr-frame{position:relative;height:560px;border-radius:var(--r);overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+.lr-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s ease}
+.lr-frame iframe.ok{opacity:1}
+.lr-frame .lr-ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .lr-ph{display:grid;place-items:center;gap:10px;aspect-ratio:9/14;background:var(--ink);color:var(--paper);border-radius:var(--r);text-decoration:none;font-weight:700;text-align:center;padding:20px}
 .lr-ph svg{width:48px;height:48px;fill:var(--accent)}
 .lr-open{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--ink);border-radius:var(--r);font-weight:700;text-decoration:none;font-size:15px}
@@ -363,3 +365,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 [dir=ltr] .hero h1{letter-spacing:-.03em;line-height:1}
 [dir=ltr] .sec-head h2,[dir=ltr] .free h2,[dir=ltr] .final h2{letter-spacing:-.02em;line-height:1.12}
 [dir=ltr] .link::after{content:" →"}
+
+.price .p.ask{font-size:20px}
+.price .m{margin:-4px 0 6px;font-weight:700;color:var(--accent);font-size:14px}

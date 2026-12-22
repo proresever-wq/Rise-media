@@ -50,24 +50,20 @@ const SERVICES = [
   {img:'s2-dm', ex:[{src:'ex-02'}], t:{ar:'رد تلقائي على رسائل انستغرام', en:'Instagram auto replies'}, d:{ar:'لأي محل: ولا رسالة بتضل بدون رد.', en:'For any shop: no message left unanswered.'}, pts:[{ar:'الأسعار والموقع والدوام بثواني', en:'Prices, location and hours in seconds'},{ar:'شغّال حتى وإنت مسكّر', en:'Works even when you are closed'},{ar:'بنجمعلك أرقام الزباين المهتمين', en:'We collect the numbers of interested customers'}]},
   {img:'s3-ads', ex:[{src:'ex-05'},{src:'ex-06'}], t:{ar:'إدارة الإعلانات الممولة', en:'Paid ads management'}, d:{ar:'على انستغرام وفيسبوك، لناس بعمّان ممكن يصيروا زباينك.', en:'On Instagram and Facebook, aimed at people in Amman who could become your customers.'}, pts:[{ar:'الميزانية من حسابك إنت', en:'The budget stays in your own account'},{ar:'إدارة الحملة 25 دينار بالشهر، أو 20 مع أي خدمة شهرية', en:'Campaign management: 25 JOD a month, or 20 with any monthly service'},{ar:'تقرير كل أسبوع', en:'A report every week'}]},
   {img:'s4-reels', ex:[{video:'reel-example'}], t:{ar:'ريلز ترويجية بالذكاء الاصطناعي', en:'AI promo reels'}, d:{ar:'فيديو قصير بيعرّف بمحلك، بدون ما توقف شغلك للتصوير.', en:'A short video that introduces your shop, without stopping work for a shoot.'}, pts:[{ar:'صوت عربي احترافي', en:'Professional Arabic voice-over'},{ar:'بدون يوم تصوير', en:'No filming day'},{ar:'جاهز للنشر على الريلز والستوري', en:'Ready for reels and stories'}]},
-  {img:'s5-identity', ex:[{src:'ex-identity'},{src:'w0-cover'},{src:'w5-cta'}], own:true, t:{ar:'هوية بصرية كاملة', en:'Full brand identity'}, d:{ar:'محلك بيصير إله شكل ثابت بيعرفه الزبون من أول نظرة.', en:'A consistent look customers recognise at first glance.'}, pts:[{ar:'شعار وألوان وخط', en:'Logo, colours and fonts'},{ar:'قوالب بوستات جاهزة', en:'Ready post templates'},{ar:'قوالب ستوري جاهزة', en:'Ready story templates'}]}
-];
-
-const WORK = [
-  {img:'w0-cover', t:{ar:'غلاف العيّنة', en:'Sample cover'}}, {img:'w1-drink', t:{ar:'بوست مشروب', en:'Drink post'}}, {img:'w2-place', t:{ar:'بوست مكان', en:'Place post'}},
-  {img:'w3-reel', t:{ar:'ريل بدون تصوير', en:'Reel with no shoot'}}, {img:'w4-caption', t:{ar:'كابشن بيبيع', en:'A caption that sells'}}, {img:'w5-cta', t:{ar:'دعوة للتواصل', en:'Call to action'}}
-];
-
-const REELS = [
-  {img:'r1', t:{ar:'30 هاشتاغ = 0 زباين', en:'30 hashtags = 0 customers'}}, {img:'r2', t:{ar:'شو ناقص بايو محلك؟', en:'What is your bio missing?'}},
-  {img:'r3', t:{ar:'زبون سأل وما حدا رد', en:'A customer asked, nobody replied'}}, {img:'r4', t:{ar:'بتنشر كل يوم وما حدا بشوف؟', en:'Posting daily, nobody sees it?'}}
+  {img:'s5-identity', ex:[{src:'ex-identity'}], own:true, t:{ar:'هوية بصرية كاملة', en:'Full brand identity'}, d:{ar:'محلك بيصير إله شكل ثابت بيعرفه الزبون من أول نظرة.', en:'A consistent look customers recognise at first glance.'}, pts:[{ar:'شعار وألوان وخط', en:'Logo, colours and fonts'},{ar:'قوالب بوستات جاهزة', en:'Ready post templates'},{ar:'قوالب ستوري جاهزة', en:'Ready story templates'}]}
 ];
 
 const START = [
   {n:{ar:'تجهيز الصفحة', en:'Page setup'}, p:30, d:{ar:'ترتيب البايو والهايلايتس وصورة البروفايل والإعدادات.', en:'Bio, highlights, profile picture and settings, sorted.'}},
   {n:{ar:'10 تصاميم', en:'10 designs'}, p:40, d:{ar:'بوستات جاهزة للنشر بهوية محلك.', en:'Ready-to-post designs in your brand.'}},
   {n:{ar:'لوجو وهوية', en:'Logo and identity'}, p:80, d:{ar:'لوجو وألوان وخطوط ثابتة لمحلك.', en:'A logo plus consistent colours and fonts.'}},
-  {n:{ar:'تقرير كامل', en:'Full report'}, p:25, d:{ar:'تحليل مفصّل لصفحتك وشو لازم يتغيّر.', en:'A detailed analysis of your page and what to change.'}}
+  {n:{ar:'تقرير كامل', en:'Full report'}, p:25, d:{ar:'تحليل مفصّل لصفحتك وشو لازم يتغيّر.', en:'A detailed analysis of your page and what to change.'}},
+  {n:{ar:'باقة الافتتاح', en:'Opening pack'}, p:75, m:{ar:'بدل 90 دينار', en:'Instead of 90 JOD'}, d:{ar:'تجهيز صفحة انستغرام + واتساب بزنس + Google Maps، خلال 7 أيام.', en:'Instagram page setup + WhatsApp Business + Google Maps, within 7 days.'}},
+  {n:{ar:'تجهيز واتساب بزنس', en:'WhatsApp Business setup'}, p:25, d:{ar:'كتالوج، ردود جاهزة، ساعات الدوام والموقع.', en:'Catalogue, quick replies, opening hours and location.'}},
+  {n:{ar:'محلك على Google Maps', en:'Your shop on Google Maps'}, p:35, d:{ar:'تجهيز صفحة المحل على الخرائط بالصور والدوام ورقم التواصل.', en:'Your Maps listing set up with photos, hours and contact number.'}},
+  {n:{ar:'منيو QR', en:'QR menu'}, p:40, m:{ar:'+ 5 دنانير بالشهر للتعديلات', en:'+ 5 JOD a month for edits'}, d:{ar:'منيو أونلاين بهوية محلك، والزبون بيفتحه من كود على الطاولة.', en:'An online menu in your brand, opened from a code on the table.'}},
+  {n:{ar:'منيو QR + Google Maps', en:'QR menu + Google Maps'}, p:55, m:{ar:'+ 15 دينار بالشهر', en:'+ 15 JOD a month'}, d:{ar:'المنيو وصفحة الخرائط مع بعض، ومتابعة شهرية للتقييمات والتعديلات.', en:'The menu and the Maps listing together, with monthly upkeep of reviews and edits.'}},
+  {n:{ar:'بطاقة ختم رقمية للكافيهات', en:'Digital stamp card for cafés'}, p:0, d:{ar:'بطاقة ولاء على موبايل الزبون: كل فنجان ختم، والمكافأة بتوصله لحاله.', en:'A loyalty card on the customer\'s phone: a stamp per cup, and the reward arrives on its own.'}}
 ];
 
 const PLANS = [
@@ -104,6 +100,7 @@ const UI = {
   fOpen:{ar:'جهّزنا الرسالة على واتساب، بس اضغط إرسال هناك.', en:'Your message is ready in WhatsApp, just press send there.'},
   fReq:{ar:'مرحبا، بدي تحليل مجاني لصفحتي.\nرابط الصفحة: ', en:"Hi, I'd like a free page analysis.\nPage link: "},
   fNum:{ar:'\nرقم الواتساب: ', en:'\nWhatsApp number: '},
+  perShop:{ar:'السعر حسب المحل', en:'Priced per shop'},
   title:{ar:'Rise Media | إدارة صفحات سوشال ميديا في عمّان', en:'Rise Media | Social media management in Amman'}
 };
 
@@ -128,11 +125,9 @@ function render() {
         <a class="link" target="_blank" rel="noopener" href="${wa(T(MSG.svc) + T(s.t))}">${T(UI.ask)}</a></div></div>
     </article>`).join('');
 
-  $('grid').innerHTML = WORK.map(w => `<img src="assets/img/${w.img}.webp" alt="${T(w.t)}" width="480" height="600" loading="lazy">`).join('');
-  $('rail').innerHTML = REELS.map(r => `<figure><img src="assets/img/${r.img}.webp" alt="${T(UI.reel) + T(r.t)}" width="480" height="853" loading="lazy"><figcaption>${T(r.t)}</figcaption></figure>`).join('');
 
   $('start').innerHTML = START.map(s => `
-    <div class="price reveal on"><div class="n">${T(s.n)}</div><div class="p">${s.p} <small>${T(UI.jod)}</small></div><p>${T(s.d)}</p></div>`).join('');
+    <div class="price reveal on"><div class="n">${T(s.n)}</div>${s.p ? `<div class="p">${s.p} <small>${T(UI.jod)}</small></div>` : `<div class="p ask">${T(UI.perShop)}</div>`}${s.m ? `<p class="m">${T(s.m)}</p>` : ''}<p>${T(s.d)}</p></div>`).join('');
 
   $('plans').innerHTML = PLANS.map(p => `
     <div class="price reveal on${p.hot ? ' hot' : ''}">${p.hot ? `<span class="badge">${T(UI.popular)}</span>` : ''}
@@ -163,13 +158,6 @@ function setLang(l) {
   try { localStorage.setItem('rm-lang', l); } catch (e) {}
 }
 $('lang').addEventListener('click', () => setLang(lang === 'en' ? 'ar' : 'en'));
-
-/* Reels rail arrows: "next" follows reading direction */
-const rail = $('rail');
-const step = n => { const f = rail.querySelector('figure'); const w = f ? f.offsetWidth + 16 : 240; rail.scrollBy({left: n * w * (lang === 'en' ? 1 : -1), behavior: 'smooth'}); };
-$('next').addEventListener('click', () => step(1));
-$('prev').addEventListener('click', () => step(-1));
-rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') rail.scrollBy({left: -240, behavior: 'smooth'}); if (e.key === 'ArrowRight') rail.scrollBy({left: 240, behavior: 'smooth'}); });
 
 /* "See an example" viewer: every sample is labelled as an illustrative example */
 const box = $('exbox');
@@ -248,25 +236,17 @@ async function lrList() {
   } catch (e) {}
   return LR_FALLBACK;
 }
-function lrEmbed() {
-  if (window.instgrm) { window.instgrm.Embeds.process(); return; }
-  if (document.getElementById('ig-embed-js')) return;
-  const sc = document.createElement('script');
-  sc.id = 'ig-embed-js'; sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
-  document.body.appendChild(sc);
-}
 async function lrRender() {
+  /* Fixed-size iframes, shown only once loaded: no embed.js, so the section no longer flashes white or jumps while it fills. */
   const codes = (await lrList()).slice(0, LR_MAX);
   lrRail.innerHTML = codes.map(c => {
     const url = `https://www.instagram.com/reel/${c}/`;
     return `<div class="lr-card">
-      <blockquote class="instagram-media" data-instgrm-permalink="${url}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-        <a class="lr-ph" href="${url}" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${lrTxt('play', 'span')}</a>
-      </blockquote>
+      <div class="lr-frame"><span class="lr-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <iframe src="${url}embed/" title="${T(LR_TXT.play)}" loading="lazy" scrolling="no" allowtransparency="true" onload="this.classList.add('ok')"></iframe></div>
       <a class="lr-open" href="${url}" target="_blank" rel="noopener">${lrTxt('open', 'span')}</a>
     </div>`;
   }).join('');
-  lrEmbed();
 }
 if (lrRail) {
   if ('IntersectionObserver' in window) {
